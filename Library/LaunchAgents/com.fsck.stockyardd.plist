@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!-- stockyardd: Stockyard VM daemon, apple-container backend. Config lives in
+     ~/.config/stockyard/config.json (user-level socket and data dir). KeepAlive
+     restarts the daemon if it crashes; sh -c supplies a PATH that finds the
+     `container` CLI under launchd's minimal environment (same pattern as
+     com.fsck.go-cache-cap.plist). Binaries rebuild into ~/git/stockyard/bin. -->
+<plist version="1.0">
+<dict>
+	<key>Label</key>
+	<string>com.fsck.stockyardd</string>
+	<key>ProgramArguments</key>
+	<array>
+		<string>/bin/sh</string>
+		<string>-c</string>
+		<string>PATH="/opt/homebrew/bin:$PATH" exec /Users/jesse/git/stockyard/bin/stockyardd >>"$HOME/Library/Logs/stockyardd.log" 2>&1</string>
+	</array>
+	<key>RunAtLoad</key>
+	<true/>
+	<key>KeepAlive</key>
+	<true/>
+</dict>
+</plist>
