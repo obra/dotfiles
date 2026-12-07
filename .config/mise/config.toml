@@ -2,4 +2,4 @@
 idiomatic_version_file_enable_tools = ["node"]
 
 [tools]
-"ubi:jdx/fnox" = "latest"
+"github:jdx/fnox" = "latest"
