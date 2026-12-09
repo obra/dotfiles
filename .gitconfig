@@ -167,9 +167,10 @@
 	cmd = /Applications/Sourcetree.app/Contents/Resources/opendiff-w.sh \"$LOCAL\" \"$REMOTE\" -ancestor \"$BASE\" -merge \"$MERGED\"
 	trustExitCode = true
 [coderabbit]
+# Keep "gh auth git-credential" on PATH, never an absolute path: this file is shared by macOS (gh in /opt/homebrew/bin) and Linux (/usr/bin). "gh auth setup-git" rewrites it to an absolute path; don't commit that.
 [credential "https://github.com"]
 	helper = 
-	helper = !/usr/bin/gh auth git-credential
+	helper = !gh auth git-credential
 [credential "https://gist.github.com"]
 	helper = 
-	helper = !/usr/bin/gh auth git-credential
+	helper = !gh auth git-credential
