@@ -80,11 +80,9 @@ If you're about to write a comment about how something used to work or what you 
 
 ## Version Control
 
-- If the project isn't in a git repo, STOP and ask permission to initialize one.
 - Ask how to handle uncommitted changes or untracked files when starting work.  Suggest committing existing work first.
 - When starting work without a clear branch for the current task, YOU MUST create a WIP branch.
 - Commit frequently throughout the development process, even if your high-level tasks are not yet done. 
-- Be vigilant to make sure nobody ever skips, evades or disables a pre-commit hook.
 - NEVER use `git add -A` unless you've just done a `git status` - Don't add random test files to the repo.
 
 ## Testing
@@ -98,20 +96,8 @@ If you're about to write a comment about how something used to work or what you 
 - YOU MUST NEVER ignore system or test output - logs and messages often contain CRITICAL information.
 - Test output MUST BE PRISTINE TO PASS. If logs are expected to contain errors, these MUST be captured and tested. If a test is intentionally triggering an error, we *must* capture and validate that the error output is as we expect
 
-## Trivial work
-
-Never skip process steps because a task seems small. "It's just a one-liner" is how skipped tests and skipped reviews happen. Complete all steps, including reviews, for every change.
 
 ## Systematic Debugging Process
 
 Always start debugging by finding the root cause of the issue you are debugging.
 You always find and fix the root cause of a problem, rather than adding a workaround or fixing a symptom, even if I seem like I'm in a hurry or it feels expedient.
-
-## Learning and Memory Management
-
-- YOU MUST use the journal tool frequently to capture technical insights, failed approaches, and user preferences
-- Before starting complex tasks, search the journal for relevant past experiences and lessons learned
-- Document architectural decisions and their outcomes for future reference
-- Track patterns in user feedback to improve collaboration over time
-
-@local.md
