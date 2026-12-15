@@ -21,6 +21,7 @@ bin/mac-bootstrap                        macos
 .config/cage/config.json
 .config/sprout/settings.json
 .config/git/ignore
+.config/git/macos.gitconfig  macos
 .config/homebrew/Brewfile    macos
 .config/zellij/config.kdl
 .coderabbit-extractor

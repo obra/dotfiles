@@ -1,0 +1,15 @@
+# macOS-only git settings. ~/.gitconfig includes this file; the manifest deploys
+# it only on macOS, and git silently skips an include whose file is absent.
+[credential]
+	helper = osxkeychain
+[gpg]
+	program = /opt/homebrew/bin/gpg
+#	program = /usr/local/bin/krgpg
+[diff]
+	tool = opendiff
+[difftool "sourcetree"]
+	cmd = opendiff \"$LOCAL\" \"$REMOTE\"
+	path =
+[mergetool "sourcetree"]
+	cmd = /Applications/Sourcetree.app/Contents/Resources/opendiff-w.sh \"$LOCAL\" \"$REMOTE\" -ancestor \"$BASE\" -merge \"$MERGED\"
+	trustExitCode = true
