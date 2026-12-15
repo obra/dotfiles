@@ -29,10 +29,16 @@ Brewfile packages, mise tools, and Claude Code. Full process incl. the interacti
 checklist: [docs/new-machine.md](docs/new-machine.md).
 
 **Linux / manual:**
-1. `git clone https://github.com/obra/dotfiles ~/git/dotfiles`
+1. `git clone https://github.com/obra/dotfiles ~/git/dotfiles` and
+   `git clone https://github.com/obra/dotfiles-private ~/git/dotfiles-private`
 2. Clone the `homedir-manager` engine into `~/git/homedir-manager` and run `~/git/homedir-manager/bootstrap`.
-3. `homedir-manager install`
-4. Sign in to your password manager (`op signin` or `rbw unlock`).
+3. `mkdir -p -m 700 ~/.ssh/s` (the ssh ControlPath dir; `mac-bootstrap` makes it on macOS), then
+   `homedir-manager install`
+4. Secrets: in the 1Password app, turn on Settings → Developer → "Integrate with 1Password CLI".
+   Then log the Bitwarden CLI in with the API key stored in 1Password:
+   `BW_CLIENTID="$(op read 'op://automation/bitwarden-cli/client_id')" BW_CLIENTSECRET="$(op read 'op://automation/bitwarden-cli/client_secret')" bw login --apikey`.
+   `bw-unlock` and `fnox` handle the rest; check with
+   `BW_SESSION="$(bw-unlock)" fnox get OPENROUTER_API_KEY | wc -c` (nonzero means it resolved).
 5. `lock-stray-zshrc` — hold the inert root `~/.zshrc` immutable so editors that don't know about
    z4h can't clobber shell config (real config is `~/.config/zsh/.zshrc` via ZDOTDIR). macOS needs
    no privileges; Linux needs `sudo lock-stray-zshrc`. Run `lock-stray-zshrc unlock` to undo.
