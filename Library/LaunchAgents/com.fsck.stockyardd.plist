@@ -1,8 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <!-- stockyardd: Stockyard VM daemon, apple-container backend. Config lives in
-     ~/.config/stockyard/config.json (user-level socket and data dir). KeepAlive
-     restarts the daemon if it crashes; sh -c supplies a PATH that finds the
+     ~/.config/stockyard/config.json (user-level socket and data dir). This
+     agent deploys to every Mac; hosts without a built ~/git/stockyard exit 0
+     at load, and KeepAlive restarts only after a failed exit, so they stay
+     quiet. sh -c supplies a PATH that finds the
      `container` CLI under launchd's minimal environment (same pattern as
      com.fsck.go-cache-cap.plist). Binaries rebuild into ~/git/stockyard/bin. -->
 <plist version="1.0">
@@ -13,11 +15,14 @@
 	<array>
 		<string>/bin/sh</string>
 		<string>-c</string>
-		<string>PATH="/opt/homebrew/bin:$PATH" exec /Users/jesse/git/stockyard/bin/stockyardd >>"$HOME/Library/Logs/stockyardd.log" 2>&1</string>
+		<string>[ -x "$HOME/git/stockyard/bin/stockyardd" ] || exit 0; PATH="/opt/homebrew/bin:$PATH" exec "$HOME/git/stockyard/bin/stockyardd" >>"$HOME/Library/Logs/stockyardd.log" 2>&amp;1</string>
 	</array>
 	<key>RunAtLoad</key>
 	<true/>
 	<key>KeepAlive</key>
-	<true/>
+	<dict>
+		<key>SuccessfulExit</key>
+		<false/>
+	</dict>
 </dict>
 </plist>
