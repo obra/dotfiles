@@ -1,0 +1,54 @@
+autostart = ["$HOME/.local/bin/driftwm-shell"]
+
+[env]
+TERMINAL = "foot --working-directory=/home/jesse"
+PIPEWIRE_REMOTE = "/run/user/1000/pipewire-0"
+PULSE_SERVER = "unix:/run/user/1000/pulse/native"
+
+# Keep application input available at every supported canvas zoom.
+[zoom]
+interact_min = 0.0
+reset_on_activation = false
+reset_on_new_window = false
+
+[input.keyboard]
+options = "ctrl:nocaps"   # Caps Lock acts as Control
+
+# One-finger vertical strokes at the right edge control canvas zoom.
+[input.trackpad]
+right_edge_zoom = true
+
+[decorations]
+font = "Noto Sans"
+title_bar_height = 30
+corner_radius = 12
+bg_color = "#15232e"
+fg_color = "#e4edf2"
+border_width = 1
+border_color = "#243844"
+border_color_focused = "#77d8c3"
+
+[background]
+type = "shader"
+path = "/home/jesse/.config/driftwm/midnight-grid.glsl"
+
+[keybindings]
+"super+slash" = "spawn-once $HOME/.local/bin/driftwm-shortcuts"
+"super+shift+question" = "spawn-once $HOME/.local/bin/driftwm-shortcuts"
+"super+question" = "spawn-once $HOME/.local/bin/driftwm-shortcuts"
+"mod+d" = "spawn $HOME/.local/bin/driftwm-shell msg panel-toggle launcher"
+"mod+space" = "spawn $HOME/.local/bin/driftwm-shell msg panel-toggle launcher"
+"mod+comma" = "spawn $HOME/.local/bin/driftwm-shell msg panel-toggle control-center"
+"mod+n" = "spawn $HOME/.local/bin/driftwm-shell msg panel-toggle control-center notifications"
+"mod+shift+comma" = "spawn $HOME/.local/bin/driftwm-shell msg settings-toggle"
+"mod+l" = "spawn $HOME/.local/bin/driftwm-shell msg session lock"
+"XF86AudioRaiseVolume" = "spawn $HOME/.local/bin/driftwm-shell msg volume-up 5"
+"XF86AudioLowerVolume" = "spawn $HOME/.local/bin/driftwm-shell msg volume-down 5"
+"XF86AudioMute" = "spawn $HOME/.local/bin/driftwm-shell msg volume-mute"
+"XF86AudioMicMute" = "spawn $HOME/.local/bin/driftwm-shell msg mic-mute"
+"XF86MonBrightnessUp" = "spawn $HOME/.local/bin/driftwm-shell msg brightness-up"
+"XF86MonBrightnessDown" = "spawn $HOME/.local/bin/driftwm-shell msg brightness-down"
+"XF86AudioPlay" = "spawn $HOME/.local/bin/driftwm-shell msg media play-pause"
+"XF86AudioPause" = "spawn $HOME/.local/bin/driftwm-shell msg media pause"
+"XF86AudioNext" = "spawn $HOME/.local/bin/driftwm-shell msg media next"
+"XF86AudioPrev" = "spawn $HOME/.local/bin/driftwm-shell msg media previous"
