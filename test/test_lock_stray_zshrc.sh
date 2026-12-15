@@ -24,16 +24,14 @@ else
   assert_eq "explains" "missing" "placeholder explains the ZDOTDIR redirect"
 fi
 
-# --- status reports LOCKED -------------------------------------------------
-out=$(HOME="$TMP" "$SCRIPT" status 2>&1)
-if printf '%s\n' "$out" | grep -q 'LOCKED'; then
-  assert_eq "LOCKED" "LOCKED" "status reports LOCKED after lock"
-else
-  assert_eq "LOCKED" "$out" "status reports LOCKED after lock"
-fi
-
-# --- the lock actually blocks writes (macOS only) --------------------------
+# --- the lock takes effect (macOS only) ------------------------------------
 if [ "$can_test_lock" = yes ]; then
+  out=$(HOME="$TMP" "$SCRIPT" status 2>&1)
+  if printf '%s\n' "$out" | grep -q '^LOCKED'; then
+    assert_eq "LOCKED" "LOCKED" "status reports LOCKED after lock"
+  else
+    assert_eq "LOCKED" "$out" "status reports LOCKED after lock"
+  fi
   if ( echo clobber >>"$ZF" ) 2>/dev/null; then
     assert_eq "blocked" "written" "locked file rejects appends"
   else
@@ -43,11 +41,15 @@ else
   printf '  SKIP: write-blocking asserts (no rootless immutable flag here)\n'
 fi
 
-# --- lock is idempotent ----------------------------------------------------
-if HOME="$TMP" "$SCRIPT" lock >/dev/null 2>&1; then
-  assert_eq "ok" "ok" "lock is idempotent (re-run succeeds)"
+# --- lock is idempotent (needs a rootless lock, so macOS only) -------------
+if [ "$can_test_lock" = yes ]; then
+  if HOME="$TMP" "$SCRIPT" lock >/dev/null 2>&1; then
+    assert_eq "ok" "ok" "lock is idempotent (re-run succeeds)"
+  else
+    assert_eq "ok" "failed" "lock is idempotent (re-run succeeds)"
+  fi
 else
-  assert_eq "ok" "failed" "lock is idempotent (re-run succeeds)"
+  printf '  SKIP: lock idempotency (no rootless immutable flag here)\n'
 fi
 
 # --- unlock clears the flag; writes succeed again --------------------------

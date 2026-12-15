@@ -194,8 +194,9 @@ if [ -d "$TMP/fresh/home/.ssh/s" ]; then
 else
   assert_eq "created" "missing" "fresh run creates ~/.ssh/s"
 fi
-perms=$(stat -f %Lp "$TMP/fresh/home/.ssh/s" 2>/dev/null)
-assert_eq 700 "$perms" "~/.ssh/s is mode 700"
+# ls rather than stat: BSD and GNU stat take incompatible format flags.
+perms=$(ls -ld "$TMP/fresh/home/.ssh/s" 2>/dev/null | cut -c1-10)
+assert_eq drwx------ "$perms" "~/.ssh/s is mode 700"
 
 # --- already-bootstrapped machine: no installers re-run ---------------------
 make_case "$TMP/idem"
