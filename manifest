@@ -60,6 +60,7 @@ bin/mac-bootstrap                        macos
 .claude/skills/roborev-review
 .claude/skills/roborev-review-branch
 .claude/skills/auditing-codebase-debt
+.claude/skills/codifying-human-choices
 .claude/skills/syncing-obsidian
 .claude/skills/windows-vm
 

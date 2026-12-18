@@ -1,0 +1,1 @@
+../../../.config/evener/skills/codifying-human-choices/SKILL.md
