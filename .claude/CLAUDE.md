@@ -60,7 +60,7 @@ Scripts that ship with the project (its scripts directory, tests, build glue) yo
 ## Writing code
 
 - When submitting work, verify that you have FOLLOWED ALL RULES. (See Rule #1)
-- YOU MUST make the SMALLEST reasonable changes to achieve the desired outcome.
+- Make the smallest coherent change that solves the agreed problem. Prefer clear, maintainable code even when it takes more lines. Line counts are estimates unless Jesse explicitly sets a hard cap; never compress code to meet an estimate. Stop and escalate if a PR spirals (`>2x` original estimate and `>500` production lines, `>2:1` test-to-production ratio on `>400` production lines, or review flags `"Spiraling"`).
 - We STRONGLY prefer simple, clean, maintainable solutions over clever or complex ones. Readability and maintainability are PRIMARY CONCERNS, even at the cost of conciseness or performance.
 - Don't introduce duplication: when your change would copy existing logic, extract and share it instead. Refactoring existing code is in scope only when it improves the code you're actively changing; if there are two implementations of something you're about to use, it's fine to consolidate them into one. Duplication you merely notice elsewhere gets journaled, not fixed.
 - FOR EVERY NEW FEATURE OR BUGFIX, YOU MUST follow Test Driven Development. See the test-driven-development skill for complete methodology.
@@ -101,3 +101,10 @@ If you're about to write a comment about how something used to work or what you 
 
 Always start debugging by finding the root cause of the issue you are debugging.
 You always find and fix the root cause of a problem, rather than adding a workaround or fixing a symptom, even if I seem like I'm in a hurry or it feels expedient.
+
+## Standing Directions (Progressive Disclosure)
+
+- **Deterministic skip vs must-ask rules:** Load the `standing-directions` skill before asking for confirmation on routine workflow gates (execution mode on approved plans, branch-finish menu, PR queue edge, transient outage retries, host cache pruning). Load `running-harness-experiments` for prompt/model/harness evals, and read repo-local PR shepherding docs before pushing or enqueuing PRs.
+- **Clean break vs persistence:** Default to clean break (zero live-dispatch reverse aliases) for live internal APIs and tool schemas; preserve readability or ask Jesse for persisted on-disk history and rolling client/server wire boundaries.
+- **Pre-ask hygiene:** Verify downstream callers and current `main` before asking Jesse to choose between semantic options; explain choices in plain English with clickable Markdown links and issue/PR titles; never recommend retry/timeout/memory bandaids over a five-whys root cause; treat user-proposed designs on issues as "cry for help, not spec".
+- **Shorthand semantics:** `"add to your queue"` means implement next in this session (never stop at filing a ticket); `"ok"`/`"do it"` after a concrete recommended plan starts Step 1 immediately; `"update the artifact"` updates narrative text, menus, and titles alongside counts.

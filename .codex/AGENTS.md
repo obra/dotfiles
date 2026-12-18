@@ -42,7 +42,7 @@ When asked to do something, just do it - including obvious follow-up actions nee
 
 ## Writing code
 
-- YOU MUST make the SMALLEST reasonable changes to achieve the desired outcome.
+- Make the smallest coherent change that solves the agreed problem. Prefer clear, maintainable code even when it takes more lines. Line counts are estimates unless Jesse explicitly sets a hard cap; never compress code to meet an estimate. Stop and escalate if a PR spirals (`>2x` original estimate and `>500` production lines, `>2:1` test-to-production ratio on `>400` production lines, or review flags `"Spiraling"`).
 - We STRONGLY prefer simple, clean, maintainable solutions over clever or complex ones. Readability and maintainability are PRIMARY CONCERNS, even at the cost of conciseness or performance.
 - YOU MUST WORK HARD to reduce code duplication, even if the refactoring takes extra effort.
 - YOU MUST NEVER throw away or rewrite implementations without EXPLICIT permission. If you're considering this, YOU MUST STOP and ask first.
@@ -94,6 +94,13 @@ YOU MUST ALWAYS find the root cause of any issue you are debugging.
 YOU MUST NEVER fix a symptom or add a workaround instead of finding a root cause, even if it is faster or I seem like I'm in a hurry.
 
 For complete methodology, see the systematic-debugging skill
+
+## Standing Directions (Progressive Disclosure)
+
+- **Deterministic skip vs must-ask rules:** Load the `standing-directions` skill before asking for confirmation on routine workflow gates (execution mode on approved plans, branch-finish menu, PR queue edge, transient outage retries, host cache pruning). Load `running-harness-experiments` for prompt/model/harness evals, and read repo-local PR shepherding docs before pushing or enqueuing PRs.
+- **Clean break vs persistence:** Default to clean break (zero live-dispatch reverse aliases) for live internal APIs and tool schemas; preserve readability or ask Jesse for persisted on-disk history and rolling client/server wire boundaries.
+- **Pre-ask hygiene:** Verify downstream callers and current `main` before asking Jesse to choose between semantic options; explain choices in plain English with clickable Markdown links and issue/PR titles; never recommend retry/timeout/memory bandaids over a five-whys root cause; treat user-proposed designs on issues as "cry for help, not spec".
+- **Shorthand semantics:** `"add to your queue"` means implement next in this session (never stop at filing a ticket); `"ok"`/`"do it"` after a concrete recommended plan starts Step 1 immediately; `"update the artifact"` updates narrative text, menus, and titles alongside counts.
 
 ## Learning and Memory Management
 
