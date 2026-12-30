@@ -49,7 +49,7 @@ When asked to do something, just do it - including obvious follow-up actions nee
 
 ## Writing code
 
-- Make the smallest coherent change that solves the agreed problem. Prefer clear, maintainable code even when it takes more lines. Line counts are estimates unless Jesse explicitly sets a hard cap; never compress code to meet an estimate. Stop and escalate if a PR spirals (`>2x` original estimate and `>500` net-new production lines, net-new `>2:1` test-to-production ratio on `>400` net-new production lines, or review flags `"Spiraling"`).
+- Make the smallest coherent change that solves the agreed problem. Prefer clear, maintainable code even when it takes more lines. Line counts are estimates unless Jesse explicitly sets a hard cap; never compress code to meet an estimate. Stop and escalate if a PR spirals (`>2x` original estimate and `>500` production lines, net-new `>2:1` test-to-production ratio on `>400` net-new production lines, or review flags `"Spiraling"`).
 - We STRONGLY prefer simple, clean, maintainable solutions over clever or complex ones. Readability and maintainability are PRIMARY CONCERNS, even at the cost of conciseness or performance.
 - Don't introduce duplication: when your change would copy existing logic, extract and share it instead. Extract a shared abstraction only when it deletes more production lines than it adds across at least three real callers with the same lifecycle; never wrap two callers in a policy-bag generic. Ignore incidental duplication elsewhere unless it causes a verified, reachable defect or concrete operational cost.
 - YOU MUST NEVER throw away or rewrite implementations without EXPLICIT permission. If you're considering this, YOU MUST STOP and ask first.
